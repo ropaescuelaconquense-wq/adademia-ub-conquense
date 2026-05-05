@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia UB Conquense - Temporada 2026/2027</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A84C;
+            --gold-light: #E8D5A3;
+            --gold-dark: #8B6914;
+            --black: #0A0A0A;
+            --black-soft: #1A1A1A;
+            --white: #FFFFFF;
+            --white-warm: #FAF8F5;
+            --granate: #6B1A1A;
+            --granate-light: #8B2D2D;
+            --gray: #2A2A2A;
+            --gray-light: #3A3A3A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ========== BACKGROUND SHIELD - SUBTLE ========== */
+        /* Shield removed from fixed background - now placed per section */
+
+        /* ========== HERO SECTION - PURE BLACK ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: var(--black);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(201, 168, 76, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(107, 26, 26, 0.06) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, -30px) rotate(2deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .season-badge {
+            display: inline-block;
+            border: 2px solid var(--gold);
+            padding: 0.5rem 2rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            position: relative;
+        }
+
+        .season-badge::before,
+        .season-badge::after {
+            content: '◆';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 0.6rem;
+        }
+
+        .season-badge::before { left: 0.5rem; }
+        .season-badge::after { right: 0.5rem; }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: var(--gold-light);
+            margin-bottom: 3rem;
+        }
+
+        .hero-divider {
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0 auto 3rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 10px;
+            background: var(--gold);
+            border-radius: 3px;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        @keyframes scroll {
+            0% { opacity: 1; top: 8px; }
+            100% { opacity: 0; top: 25px; }
+        }
+
+        /* ========== NAVIGATION DOTS ========== */
+        .nav-dots {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: var(--gold);
+            box-shadow: 0 0 15px rgba(201, 168, 76, 0.5);
+        }
+
+        /* ========== SECTIONS COMMON ========== */
+        section {
+            min-height: 100vh;
+            padding: 5rem 2rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            font-weight: 900;
+            color: rgba(201, 168, 76, 0.1);
+            line-height: 1;
+            margin-bottom: -2rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            color: var(--white);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        .section-subtitle {
+            margin-top: 1.5rem;
+            color: var(--gold-light);
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* ========== INSCRIPCIÓN SECTION ========== */
+        .inscripcion-section {
+            background: linear-gradient(180deg, var(--black) 0%, var(--black-soft) 100%);
+        }
+
+        .inscripcion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .inscripcion-card {
+            background: linear-gradient(145deg, var(--gray) 0%, var(--black-soft) 100%);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .inscripcion-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--granate), var(--gold));
+        }
+
+        .inscripcion-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(201, 168, 76, 0.1);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-price span {
+            font-size: 1.5rem;
+            color: var(--gold-light);
+        }
+
+        .card-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .card-dates {
+            color: var(--gold-light);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-note {
+            color: #888;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--granate) 0%, var(--granate-light) 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+            border: 1px solid rgba(201, 168, 76, 0.3);
+        }
+
+        .highlight-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold-light);
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box p {
+            color: var(--white);
+            line-height: 1.8;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--black);
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            color: var(--white);
+            font-size: 0.9rem;
+            max-width: 200px;
+        }
+
+        .step-arrow {
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+
+        /* ========== CATEGORÍAS SECTION ========== */
+        .categorias-section {
+            background: linear-gradient(180deg, var(--black-soft) 0%, var(--gray) 100%);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 0;
+            background: linear-gradient(180deg, transparent, rgba(201, 168, 76, 0.1));
+            transition: height 0.4s ease;
+        }
+
+        .category-card:hover::after {
+            height: 100%;
+        }
+
+        .category-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .category-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-price {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-price span {
+            font-size: 1rem;
+            color: var(--gold-light);
+            font-weight: 400;
+        }
+
+        .category-detail {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .category-period {
+            color: var(--granate-light);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(201, 168, 76, 0.2);
+        }
+
+        .femenino-special {
+            grid-column: span 2;
+            background: linear-gradient(135deg, rgba(107, 26, 26, 0.3) 0%, rgba(26, 26, 26, 0.8) 100%);
+            border-color: var(--granate-light);
+        }
+
+        @media (max-width: 768px) {
+            .femenino-special {
+                grid-column: span 1;
+            }
+        }
+
+        /* ========== DESCUENTOS SECTION ========== */
+        .descuentos-section {
+            background: linear-gradient(180deg, var(--gray) 0%, var(--black) 100%);
+        }
+
+        .discounts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .discount-card {
+            background: linear-gradient(145deg, var(--black-soft) 0%, var(--gray) 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(201, 168, 76, 0.2);
+        }
+
+        .discount-card.featured {
+            border-color: var(--gold);
+            background: linear-gradient(145deg, var(--black-soft) 0%, rgba(201, 168, 76, 0.05) 100%);
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: -1px;
+            right: -1px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--black);
+            padding: 0.5rem 1.5rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-bottom-left-radius: 15px;
+        }
+
+        .discount-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .discount-percent {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .discount-desc {
+            color: #aaa;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .discount-desc strong {
+            color: var(--gold-light);
+        }
+
+        /* ========== ROPA SECTION ========== */
+        .ropa-section {
+            background: linear-gradient(180deg, var(--black) 0%, var(--black-soft) 100%);
+        }
+
+        .ropa-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .ropa-card {
+            background: linear-gradient(145deg, var(--gray) 0%, var(--black-soft) 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            transition: all 0.4s ease;
+        }
+
+        .ropa-card:hover {
+            transform: scale(1.02);
+            border-color: var(--gold);
+        }
+
+        .ropa-header {
+            background: linear-gradient(135deg, var(--granate) 0%, var(--granate-light) 100%);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .ropa-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        .ropa-price {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .ropa-body {
+            padding: 2rem;
+        }
+
+        .ropa-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .ropa-item::before {
+            content: '✓';
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .ropa-note {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(201, 168, 76, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .ropa-note p {
+            color: var(--gold-light);
+            font-size: 1.1rem;
+        }
+
+        /* ========== TECNIFICACIÓN SECTION ========== */
+        .tecnificacion-section {
+            background: linear-gradient(180deg, var(--granate) 0%, var(--black) 100%);
+        }
+
+        .tecnificacion-card {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, var(--black-soft) 0%, var(--gray) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 25px;
+            padding: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tecnificacion-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 168, 76, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .tecnificacion-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .tecnificacion-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--black);
+            padding: 0.5rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+        }
+
+        .tecnificacion-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .tecnificacion-price {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .tecnificacion-price span {
+            font-size: 1.5rem;
+            color: var(--gold-light);
+        }
+
+        .tecnificacion-desc {
+            color: #aaa;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .catanha-profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .catanha-photo {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--gold);
+            box-shadow: 0 0 30px rgba(201, 168, 76, 0.3);
+        }
+
+        .catanha-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+        }
+
+        .catanha-bio {
+            color: #aaa;
+            font-size: 0.95rem;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .catanha-stats {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* ========== LOTERÍA SECTION ========== */
+        .loteria-section {
+            background: linear-gradient(180deg, var(--black-soft) 0%, var(--granate) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loteria-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .loteria-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .loteria-card {
+            background: linear-gradient(145deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.4) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 30px;
+            padding: 4rem 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .loteria-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .loteria-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .loteria-detail {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 2rem;
+        }
+
+        .loteria-detail strong {
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+
+        .loteria-price {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--black);
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .loteria-rules {
+            text-align: left;
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .loteria-rules h4 {
+            color: var(--gold-light);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .loteria-rules p {
+            color: #ccc;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* ========== CONTACTO SECTION ========== */
+        .contacto-section {
+            background: linear-gradient(180deg, var(--black) 0%, var(--black-soft) 100%);
+            min-height: auto;
+            padding: 5rem 2rem 3rem;
+        }
+
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+        }
+
+        .contacto-card {
+            background: linear-gradient(145deg, var(--gray) 0%, var(--black-soft) 100%);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contacto-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .contacto-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contacto-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .contacto-info {
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .contacto-info a {
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contacto-info a:hover {
+            color: var(--gold);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(201, 168, 76, 0.2);
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-web {
+            color: var(--gold-light);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-web a {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+
+        .footer-social {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .footer-social a {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+
+        .footer-copy {
+            margin-top: 2rem;
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        .section-shield {
+            width: auto;
+            height: 130px;
+            margin: 0 auto 1rem;
+            opacity: 0.6;
+            display: block;
+            filter: brightness(1.1) drop-shadow(0 0 10px rgba(201, 168, 76, 0.3));
+        }
+
+        .hero .section-shield {
+            width: auto;
+            height: 180px;
+            opacity: 0.7;
+            margin-bottom: 1.5rem;
+            filter: brightness(1.2) drop-shadow(0 0 20px rgba(201, 168, 76, 0.4));
+        }
+
+        /* ========== ANIMATIONS ========== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .nav-dots {
+                display: none;
+            }
+
+            .steps-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .step-arrow {
+                transform: rotate(90deg);
+            }
+
+            .tecnificacion-card,
+            .loteria-card {
+                padding: 2rem 1.5rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .catanha-photo {
+                width: 160px;
+                height: 160px;
+            }
+
+
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dark);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+
+        /* ========== PRINT STYLES ========== */
+        @media print {
+            body::before {
+                display: none !important;
+            }
+
+            .nav-dots,
+            .scroll-indicator {
+                display: none !important;
+            }
+
+            section {
+                min-height: auto !important;
+                page-break-after: always;
+                page-break-inside: avoid;
+                padding: 2rem 1.5rem !important;
+                background: #0A0A0A !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            section:last-child {
+                page-break-after: auto;
+            }
+
+            .hero {
+                min-height: auto !important;
+                padding: 3rem 1.5rem !important;
+            }
+
+            .hero h1 {
+                font-size: 3rem !important;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem !important;
+            }
+
+            .section-number {
+                font-size: 4rem !important;
+                margin-bottom: -1.5rem !important;
+            }
+
+            .section-title {
+                font-size: 2rem !important;
+            }
+
+            .section-shield {
+                height: 100px !important;
+                opacity: 0.7 !important;
+            }
+
+            .hero .section-shield {
+                height: 140px !important;
+            }
+
+            .inscripcion-grid,
+            .categories-grid,
+            .discounts-container,
+            .ropa-grid,
+            .contacto-grid {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 1rem !important;
+            }
+
+            .femenino-special {
+                grid-column: span 2 !important;
+            }
+
+            .inscripcion-card,
+            .category-card,
+            .discount-card,
+            .ropa-card,
+            .contacto-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                padding: 1.5rem !important;
+            }
+
+            .card-price {
+                font-size: 2.5rem !important;
+            }
+
+            .category-price {
+                font-size: 1.8rem !important;
+            }
+
+            .discount-percent {
+                font-size: 2.5rem !important;
+            }
+
+            .tecnificacion-card,
+            .loteria-card {
+                padding: 2rem !important;
+            }
+
+            .tecnificacion-price {
+                font-size: 2.5rem !important;
+            }
+
+            .catanha-photo {
+                width: 150px !important;
+                height: 150px !important;
+            }
+
+            .steps-container {
+                flex-direction: row !important;
+            }
+
+            .step-arrow {
+                transform: none !important;
+            }
+
+            .highlight-box,
+            .ropa-note {
+                margin-top: 1.5rem !important;
+                padding: 1.5rem !important;
+            }
+
+            .footer {
+                padding: 2rem !important;
+            }
+
+            /* Ensure backgrounds print */
+            .inscripcion-card,
+            .category-card,
+            .discount-card,
+            .ropa-card,
+            .contacto-card,
+            .tecnificacion-card,
+            .loteria-card,
+            .highlight-box {
+                background: linear-gradient(145deg, #2A2A2A 0%, #1A1A1A 100%) !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .ropa-header {
+                background: linear-gradient(135deg, #6B1A1A 0%, #8B2D2D 100%) !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+
+        @media print and (max-width: 800px) {
+            .inscripcion-grid,
+            .categories-grid,
+            .discounts-container,
+            .ropa-grid,
+            .contacto-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .femenino-special {
+                grid-column: span 1 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="nav-dot active" onclick="scrollToSection(0)"></div>
+        <div class="nav-dot" onclick="scrollToSection(1)"></div>
+        <div class="nav-dot" onclick="scrollToSection(2)"></div>
+        <div class="nav-dot" onclick="scrollToSection(3)"></div>
+        <div class="nav-dot" onclick="scrollToSection(4)"></div>
+        <div class="nav-dot" onclick="scrollToSection(5)"></div>
+        <div class="nav-dot" onclick="scrollToSection(6)"></div>
+        <div class="nav-dot" onclick="scrollToSection(7)"></div>
+    </div>
+
+    <!-- HERO - PURE BLACK + SHIELD -->
+    <section class="hero" id="section-0">
+        <div class="hero-content">
+            <img src="https://www.ubconquense.es/escudo_conquense.png" alt="Escudo UB Conquense" class="section-shield">
+            <div class="season-badge">Temporada 2026 / 2027</div>
+            <h1>ACADEMIA<br>UB CONQUENSE</h1>
+            <p class="hero-subtitle">Escuela de Fútbol Base</p>
+            <div class="hero-divider"></div>
+            <p style="color: #888; font-size: 0.9rem; letter-spacing: 0.1em;">FORMANDO CAMPEONES DESDE LA BASE</p>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- INSCRIPCIÓN -->
+    <section class="inscripcion-section" id="section-1">
+        <div class="section-header fade-in">
+            <img src="https://www.ubconquense.es/escudo_conquense.png" alt="Escudo UB Conquense" class="section-shield">
+            <div class="section-number">01</div>
+            <h2 class="section-title">Inscripción</h2>
+            <p class="section-subtitle">Matricúlate para la nueva Temporada</p>
+        </div>
+
+        <div class="inscripcion-grid fade-in">
+            <div class="inscripcion-card">
+                <div class="card-icon">🔄</div>
+                <div class="card-price">50<span>€</span></div>
+                <div class="card-label">Renovación de Matrícula</div>
+                <div class="card-dates">15 de Junio → 21 de Junio</div>
+                <div class="card-note">Exclusivo para jugadores/as de la Escuela en la Temporada anterior</div>
+            </div>
+
+            <div class="inscripcion-card">
+                <div class="card-icon">✨</div>
+                <div class="card-price">60<span>€</span></div>
+                <div class="card-label">Nuevos Alumnos/as</div>
+                <div class="card-dates">Desde el 22 de Junio</div>
+                <div class="card-note">Abierta al público hasta completar plazas</div>
+            </div>
+        </div>
+
+        <div class="highlight-box fade-in">
+            <h3>💳 Pago Online</h3>
+            <p>Realiza tu inscripción desde PC, Móvil o Tablet. Entra en <strong><a href="https://www.escuelaubconquense.es" target="_blank">la web de la Escuela</a></strong>, selecciona "Inscripción", rellena el formulario y realiza el pago a través de la plataforma.</p>
+        </div>
+
+        <div class="steps-container fade-in">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-text">Entra en la web de la Escuela</div>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-text">Pincha en "Inscripción" en el menú</div>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-text">Rellena el formulario y realiza el pago</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section class="categorias-section" id="section-2">
+        <div class="section-header fade-in">
+            <img src="https://www.ubconquense.es/escudo_conquense.png" alt="Escudo UB Conquense" class="section-shield">
+            <div class="section-number">02</div>
+            <h2 class="section-title">Categorías & Cuotas</h2>
+            <p class="section-subtitle">3 pagos trimestrales: Octubre, Enero y Marzo</p>
+        </div>
+
+        <div class="categories-grid fade-in">
+            <div class="category-card">
+                <div class="category-name">Iniciación</div>
+                <div class="category-price">35<span>€/mes</span></div>
+                <div class="category-detail">3 cuotas de 105€</div>
+                <div class="category-period">Actividad: Octubre → Junio</div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-name">Pre-Benjamín</div>
+                <div class="category-price">40<span>€/mes</span></div>
+                <div class="category-detail">3 cuotas de 120€</div>
+                <div class="category-period">Actividad: Octubre → Junio</div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-name">Benjamín</div>
+                <div class="category-price">40<span>€/mes</span></div>
+                <div class="category-detail">3 cuotas de 120€</div>
+                <div class="category-period">Actividad: Octubre → Junio</div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-name">Alevín</div>
+                <div class="category-price">45<span>€/mes</span></div>
+                <div class="category-detail">3 cuotas de 135€</div>
+                <div class="category-period">Actividad: Septiembre → Junio</div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-name">Infantil</div>
+                <div class="category-price">45<span>€/mes</span></div>
+                <div class="category-detail">3 cuotas de 135€</div>
+                <div class="category-period">Actividad: Septiembre → Junio</div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-name">Cadete</div>
+                <div class="category-price">45<span>€/mes</span></div>
+                <div class="category-detail">3 cuotas de 135€</div>
+                <div class="category-period">Actividad: Septiembre → Junio</div>
+            </div>
+
+            <div class="category-card femenino-special">
+                <div class="category-name">Femenino</div>
+                <div class="category-price">45<span>€/mes</span></div>
+                <div class="category-detail">3 cuotas de 135€ | Actividad: Septiembre → Junio</div>
+                <div style="margin-top: 1rem; color: #aaa; font-size: 0.9rem; line-height: 1.6;">
+                    1 entreno de fútbol sala + 2 de fútbol 8 (1h cada uno) a la semana.<br>
+                    Mínimo 2h/semanales | Máximo opcional según disponibilidad.<br>
+                    <span style="color: var(--granate-light);">Entrenamiento extra los viernes (1h) para competición regional Interescuelas</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESCUENTOS -->
+    <section class="descuentos-section" id="section-3">
+        <div class="section-header fade-in">
+            <img src="https://www.ubconquense.es/escudo_conquense.png" alt="Escudo UB Conquense" class="section-shield">
+            <div class="section-number">03</div>
+            <h2 class="section-title">Descuentos</h2>
+            <p class="section-subtitle">Beneficios para familias y jugadores de fuera</p>
+        </div>
+
+        <div class="discounts-container fade-in">
+            <div class="discount-card">
+                <div class="discount-badge">FAMILIA</div>
+                <div class="discount-title">Descuento por Hermanos/as</div>
+                <div class="discount-percent">10%</div>
+                <div class="discount-desc">
+                    <strong>2 hermanos/as:</strong> 10% de descuento en las cuotas del segundo hermano/a que se apunte.<br><br>
+                    <strong>3 hermanos/as:</strong> 10% al segundo y <span style="color: var(--gold);">30%</span> al tercero sobre las cuotas.
+                </div>
+            </div>
+
+            <div class="discount-card featured">
+                <div class="discount-badge">BECA</div>
+                <div class="discount-title">Goles x Mi Pueblo</div>
+                <div class="discount-percent">100%</div>
+                <div class="discount-desc">
+                    Los jugadores y jugadoras que vivan en pueblos a <strong>más de 40km</strong> de distancia obtendrán una <span style="color: var(--gold);">beca de descuento del 100%</span> sobre las cuotas anuales.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROPA -->
+    <section class="ropa-section" id="section-4">
+        <div class="section-header fade-in">
+            <img src="https://www.ubconquense.es/escudo_conquense.png" alt="Escudo UB Conquense" class="section-shield">
+            <div class="section-number">04</div>
+            <h2 class="section-title">Ropa Temporada 26/27</h2>
+            <p class="section-subtitle">Pack obligatorio para nueva temporada</p>
+        </div>
+
+        <div class="ropa-grid fade-in">
+            <div class="ropa-card">
+                <div class="ropa-header">
+                    <h3>Iniciación</h3>
+                    <div class="ropa-price">70€</div>
+                </div>
+                <div class="ropa-body">
+                    <div class="ropa-item">Camiseta negra entreno manga corta</div>
+                    <div class="ropa-item">Camiseta negra entreno manga larga</div>
+                    <div class="ropa-item">Pantalón negro entreno</div>
+                    <div class="ropa-item">Camiseta blanca 1er Equipo</div>
+                    <div class="ropa-item">Camiseta granate 1er Equipo</div>
+                </div>
+            </div>
+
+            <div class="ropa-card">
+                <div class="ropa-header">
+                    <h3>Pre-Benjamín</h3>
+                    <div class="ropa-price">120€</div>
+                </div>
+                <div class="ropa-body">
+                    <div class="ropa-item">Camiseta negra entreno manga corta</div>
+                    <div class="ropa-item">Camiseta negra entreno manga larga</div>
+                    <div class="ropa-item">Pantalón negro entreno</div>
+                    <div class="ropa-item">Par de medias negras</div>
+                    <div class="ropa-item">Chándal completo</div>
+                    <div class="ropa-item">Anorak</div>
+                    <div class="ropa-item">Camiseta blanca 1er Equipo</div>
+                    <div class="ropa-item">Camiseta granate 1er Equipo</div>
+                </div>
+            </div>
+
+            <div class="ropa-card">
+                <div class="ropa-header">
+                    <h3>Benjamín</h3>
+                    <div class="ropa-price">130€</div>
+                </div>
+                <div class="ropa-body">
+                    <div class="ropa-item">Camiseta negra entreno manga corta</div>
+                    <div class="ropa-item">Camiseta negra entreno manga larga</div>
+                    <div class="ropa-item">Pantalón negro entreno</div>
+                    <div class="ropa-item">Par de medias negras</div>
+                    <div class="ropa-item">Sudadera</div>
+                    <div class="ropa-item">Chándal completo</div>
+                    <div class="ropa-item">Anorak</div>
+                    <div class="ropa-item">Camiseta blanca 1er Equipo</div>
+                    <div class="ropa-item">Camiseta granate 1er Equipo</div>
+                </div>
+            </div>
+
+            <div class="ropa-card">
+                <div class="ropa-header">
+                    <h3>Alevín</h3>
+                    <div class="ropa-price">170€</div>
+                </div>
+                <div class="ropa-body">
+                    <div class="ropa-item">Camiseta negra entreno manga corta</div>
+                    <div class="ropa-item">Camiseta negra entreno manga larga</div>
+                    <div class="ropa-item">Pantalón negro entreno</div>
+                    <div class="ropa-item">Pantalón negro competir</div>
+                    <div class="ropa-item">Pantalón granate competir</div>
+                    <div class="ropa-item">Par de medias granate</div>
+                    <div class="ropa-item">Par de medias negras</div>
+                    <div class="ropa-item">Chándal completo</div>
+                    <div class="ropa-item">2 Camisetas térmicas manga larga</div>
+                    <div class="ropa-item">Anorak</div>
+                    <div class="ropa-item">Mochila</div>
+                    <div class="ropa-item">Camiseta blanca 1er Equipo</div>
+                    <div class="ropa-item">Camiseta granate 1er Equipo</div>
+                </div>
+            </div>
+
+            <div class="ropa-card">
+                <div class="ropa-header">
+                    <h3>Infantil</h3>
+                    <div class="ropa-price">170€</div>
+                </div>
+                <div class="ropa-body">
+                    <div class="ropa-item">Camiseta negra entreno manga corta</div>
+                    <div class="ropa-item">Camiseta negra entreno manga larga</div>
+                    <div class="ropa-item">Pantalón negro entreno</div>
+                    <div class="ropa-item">Pantalón negro competir</div>
+                    <div class="ropa-item">Pantalón granate competir</div>
+                    <div class="ropa-item">Par de medias granate</div>
+                    <div class="ropa-item">Par de medias negras</div>
+                    <div class="ropa-item">Chándal completo</div>
+                    <div class="ropa-item">2 Camisetas térmicas manga larga</div>
+                    <div class="ropa-item">Anorak</div>
+                    <div class="ropa-item">Mochila</div>
+                    <div class="ropa-item">Camiseta blanca 1er Equipo</div>
+                    <div class="ropa-item">Camiseta granate 1er Equipo</div>
+                </div>
+            </div>
+
+            <div class="ropa-card">
+                <div class="ropa-header">
+                    <h3>Cadete</h3>
+                    <div class="ropa-price">170€</div>
+                </div>
+                <div class="ropa-body">
+                    <div class="ropa-item">Camiseta negra entreno manga corta</div>
+                    <div class="ropa-item">Camiseta negra entreno manga larga</div>
+                    <div class="ropa-item">Pantalón negro entreno</div>
+                    <div class="ropa-item">Pantalón negro competir</div>
+                    <div class="ropa-item">Pantalón granate competir</div>
+                    <div class="ropa-item">Par de medias granate</div>
+                    <div class="ropa-item">Par de medias negras</div>
+                    <div class="ropa-item">Chándal completo</div>
+                    <div class="ropa-item">Camiseta térmica manga larga</div>
+                    <div class="ropa-item">Anorak</div>
+                    <div class="ropa-item">Mochila</div>
+                    <div class="ropa-item">Camiseta blanca 1er Equipo</div>
+                    <div class="ropa-item">Camiseta granate 1er Equipo</div>
+                </div>
+            </div>
+
+            <div class="ropa-card">
+                <div class="ropa-header">
+                    <h3>Femenino</h3>
+                    <div class="ropa-price">170€</div>
+                </div>
+                <div class="ropa-body">
+                    <div class="ropa-item">Camiseta negra entreno manga corta</div>
+                    <div class="ropa-item">Camiseta negra entreno manga larga</div>
+                    <div class="ropa-item">Pantalón negro entreno</div>
+                    <div class="ropa-item">Pantalón negro competir</div>
+                    <div class="ropa-item">Pantalón granate competir</div>
+                    <div class="ropa-item">Par de medias granate</div>
+                    <div class="ropa-item">Par de medias negras</div>
+                    <div class="ropa-item">Chándal completo</div>
+                    <div class="ropa-item">2 Camisetas térmicas manga larga</div>
+                    <div class="ropa-item">Anorak</div>
+                    <div class="ropa-item">Mochila</div>
+                    <div class="ropa-item">Camiseta blanca 1er Equipo</div>
+                    <div class="ropa-item">Camiseta granate 1er Equipo</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ropa-note fade-in">
+            <p>⚠️ <strong>OBLIGATORIO COMPRAR EL PACK PARA NUEVA TEMPORADA</strong></p>
+        </div>
+    </section>
+
+    <!-- TECNIFICACIÓN - CATANHA (NEW PHOTO) -->
+    <section class="tecnificacion-section" id="section-5">
+        <div class="section-header fade-in">
+            <img src="https://www.ubconquense.es/escudo_conquense.png" alt="Escudo UB Conquense" class="section-shield">
+            <div class="section-number">05</div>
+            <h2 class="section-title">Tecnificación</h2>
+            <p class="section-subtitle">Entrenamientos especiales los domingos con CATANHA</p>
+        </div>
+
+        <div class="tecnificacion-card fade-in">
+            <div class="tecnificacion-content">
+                <div class="tecnificacion-badge">NUEVO ESTE AÑO</div>
+                <h3 class="tecnificacion-title">Entrenamientos de Tecnificación<br>los Domingos</h3>
+                <div class="tecnificacion-price">25<span>€/al mes</span></div>
+                <p class="tecnificacion-desc">
+                    Accede a sesiones especializadas de tecnificación cada domingo.<br>
+                    Mejora tu técnica individual con entrenadores especializados.
+                </p>
+
+                <div class="catanha-profile">
+                    <img src="https://pbs.twimg.com/media/HCaAEQOagAAFDQK?format=jpg&name=360x360" alt="Catanha entrenando" class="catanha-photo">
+                    <div class="catanha-name">CATANHA</div>
+                    <p class="catanha-bio">
+                        <strong>Henrique Guedes da Silva</strong>, conocido como <strong>"La Gaviota"</strong>, es un exfutbolista brasileño nacionalizado español. 
+                        Internacional con la Selección Española, destacó como delantero en <strong>Málaga CF</strong> (máximo goleador de 2ª División y Pichichi), 
+                        <strong>Celta de Vigo</strong> (Champions League), <strong>CD Leganés</strong> y <strong>UD Salamanca</strong>. 
+                        Actualmente forma parte del equipo técnico de la Academia UB Conquense.
+                    </p>
+                    <div class="catanha-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">Internacionalidades</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24</div>
+                            <div class="stat-label">Goles LaLiga 99/00</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">62</div>
+                            <div class="stat-label">Goles en Primera</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOTERÍA -->
+    <section class="loteria-section" id="section-6">
+        <div class="section-header fade-in">
+            <img src="https://www.ubconquense.es/escudo_conquense.png" alt="Escudo UB Conquense" class="section-shield">
+            <div class="section-number">06</div>
+            <h2 class="section-title">Lotería de Navidad</h2>
+            <p class="section-subtitle">Colabora con la Escuela</p>
+        </div>
+
+        <div class="loteria-content fade-in">
+            <div class="loteria-card">
+                <div class="loteria-icon">🎄</div>
+                <h3 class="loteria-title">Lotería de Navidad 2026/2027</h3>
+                <p class="loteria-detail">
+                    <strong>4 décimos</strong> por jugador/a
+                </p>
+                <div class="loteria-price">25€ / décimo</div>
+
+                <div class="loteria-rules">
+                    <h4>📋 ¿Cómo funciona?</h4>
+                    <p>
+                        Cada familia deberá recoger los décimos en la tienda cuando se señale en la época correspondiente.<br><br>
+                        <strong style="color: var(--gold);">⚠️ Será obligatorio vender los 4 décimos por jugador/a.</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contacto-section" id="section-7">
+        <div class="section-header fade-in">
+            <img src="https://www.ubconquense.es/escudo_conquense.png" alt="Escudo UB Conquense" class="section-shield">
+            <div class="section-number">07</div>
+            <h2 class="section-title">Más Información</h2>
+            <p class="section-subtitle">Contacta con nosotros</p>
+        </div>
+
+        <div class="contacto-grid fade-in">
+            <div class="contacto-card">
+                <div class="contacto-icon">👤</div>
+                <div class="contacto-name">Irene</div>
+                <div class="contacto-info">682 88 97 50</div>
+            </div>
+
+            <div class="contacto-card">
+                <div class="contacto-icon">👤</div>
+                <div class="contacto-name">Dani</div>
+                <div class="contacto-info">643 84 12 99</div>
+            </div>
+
+            <div class="contacto-card">
+                <div class="contacto-icon">👤</div>
+                <div class="contacto-name">Bellón</div>
+                <div class="contacto-info">689 36 16 41</div>
+            </div>
+        </div>
+
+        <div class="footer fade-in">
+            <div class="footer-logo">ACADEMIA UB CONQUENSE</div>
+            <div class="footer-web">
+                <a href="https://www.escuelaubconquense.es" target="_blank">www.escuelaubconquense.es</a>
+            </div>
+            <div class="footer-social">
+                <a href="mailto:escuela@ubconquense.es">escuela@ubconquense.es</a> | 
+                <a href="https://instagram.com/CanteraUBC" target="_blank">@CanteraUBC</a>
+            </div>
+            <div class="footer-copy">
+                Temporada 2026/2027 · Todos los derechos reservados
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Navigation dots
+        const sections = document.querySelectorAll('section');
+        const dots = document.querySelectorAll('.nav-dot');
+
+        function scrollToSection(index) {
+            sections[index].scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Update active dot on scroll
+        window.addEventListener('scroll', () => {
+            let current = 0;
+            sections.forEach((section, index) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - sectionHeight / 3) {
+                    current = index;
+                }
+            });
+
+            dots.forEach((dot, index) => {
+                if (index === current) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        });
+
+        // Smooth scroll for mouse wheel
+        let isScrolling = false;
+        window.addEventListener('wheel', (e) => {
+            if (isScrolling) return;
+            isScrolling = true;
+            setTimeout(() => isScrolling = false, 800);
+        }, { passive: true });
+    </script>
+</body>
+</html>
